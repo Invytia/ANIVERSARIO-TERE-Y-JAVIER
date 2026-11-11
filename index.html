@@ -726,7 +726,7 @@
             "26": ["Enrique Juarez", "Sra."],
             "27": ["Mario Olmos", "Sra."],
             "28": ["Maru Ramos", "Acompañante"],
-            "29": ["Sr. Javier Velazquez"]
+            "29": ["Sr. Javier Velazquez", "Acompañante"]
         };
 
         let currentGuests = [];
@@ -809,9 +809,10 @@
                     document.getElementById('guestGroupName').textContent = "Invitado Especial";
                     // genericRSVPInputs se mantiene visible automáticamente
 
-                    // Pases sin nombre de 1 o 2 lugares: se elimina la fecha límite
+                    // Pases sin nombre de 1 o 2 lugares: fecha límite extendida al 13 de noviembre
                     if (deadlineEl && (parseInt(p, 10) === 1 || parseInt(p, 10) === 2)) {
-                        deadlineEl.style.display = 'none';
+                        deadlineEl.textContent = DEADLINE_EXTENDIDA;
+                        deadlineEl.style.display = 'block';
                     }
                 }
             } catch (e) { console.log("Error leyendo URL params", e); }
