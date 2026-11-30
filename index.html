@@ -344,6 +344,88 @@
         .footer-editorial { width: 100%; background: linear-gradient(135deg, var(--main-dark), #2E3B29); text-align: center; padding: 40px 20px; margin-top: 40px; position: relative; z-index: 2; border-top: 2px solid var(--gold-light); }
         .footer-editorial p { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 6px; color: var(--white); text-transform: uppercase; margin: 0; font-weight: 500; }
 
+        /* ==========================================================================
+           PANTALLA DE AGRADECIMIENTO (se muestra sobre el sobre y la invitación)
+           ========================================================================== */
+        body.thanks-active { overflow: hidden; }
+
+        #thanks-screen {
+            position: fixed; inset: 0; z-index: 10000;
+            overflow-y: auto; -webkit-overflow-scrolling: touch;
+            background-color: var(--bg-color);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            display: flex; justify-content: center; padding: 20px 10px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #thanks-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .thanks-card {
+            width: 100%; max-width: 580px; height: max-content;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: 50px 30px 0 30px; position: relative; overflow: hidden;
+            background-color: var(--white);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05); border-radius: 4px;
+            border: 1px solid rgba(184, 156, 114, 0.3);
+        }
+        .thanks-script-title {
+            font-family: var(--font-script); font-size: 5rem; line-height: 1; color: var(--gold);
+            text-shadow: 0 5px 15px rgba(184,156,114,0.25); position: relative; z-index: 2; margin-bottom: 5px;
+        }
+        .thanks-names { font-family: var(--font-title); font-size: 2.6rem; letter-spacing: 2px; position: relative; z-index: 2; }
+        .thanks-names .name {
+            background: linear-gradient(110deg, var(--main-light) 30%, var(--gold) 50%, var(--main-light) 70%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shineSweep 4.5s linear infinite;
+        }
+        .thanks-names .amp { font-family: var(--font-script); color: var(--gold); font-size: 2.8rem; margin: 0 8px; }
+
+        .thanks-hero { width: 100%; margin: 25px 0; position: relative; z-index: 2; padding: 8px; background: var(--white); border: 1px solid var(--gold); border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .thanks-hero img { width: 100%; height: auto; display: block; border-radius: 2px; cursor: zoom-in; }
+
+        .thanks-intro { font-family: var(--font-body); font-size: 1.1rem; line-height: 1.8; font-style: italic; color: var(--text-color); position: relative; z-index: 2; }
+
+        .thanks-quote { font-family: var(--font-script); font-size: 2.8rem; line-height: 1.15; color: var(--gold-light); margin-bottom: 20px; position: relative; z-index: 2; }
+        .thanks-message { font-family: var(--font-body); font-size: 1.15rem; line-height: 1.7; font-style: italic; position: relative; z-index: 2; }
+        .thanks-sign-label { font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light) !important; font-weight: 500; position: relative; z-index: 2; }
+        .thanks-sign { font-family: var(--font-script); font-size: 3.4rem; line-height: 1.1; color: var(--white); margin: 5px 0 25px; position: relative; z-index: 2; }
+        .thanks-badge { position: relative; z-index: 2; }
+        .thanks-badge .num {
+            font-family: var(--font-title); font-size: 4.5rem; line-height: 1; display: block;
+            background: linear-gradient(110deg, var(--gold-light) 30%, var(--white) 50%, var(--gold-light) 70%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shineSweep 4.5s linear infinite;
+        }
+        .thanks-badge .label { font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 5px; font-weight: 600; color: var(--white); margin-top: 2px; }
+        .thanks-badge .years { font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 4px; color: var(--gold-light); margin-top: 8px; }
+
+        .drive-note {
+            display: flex; align-items: flex-start; gap: 12px; text-align: left;
+            width: 100%; margin-top: 20px; padding: 16px 18px;
+            background: var(--bg-color); border: 1px dashed rgba(184, 156, 114, 0.6); border-radius: 4px;
+            font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.6; color: var(--text-color);
+            position: relative; z-index: 2;
+        }
+        .drive-note i { font-size: 1.4rem; color: var(--gold); margin-top: 2px; }
+
+        .btn-back { width: 100%; margin-top: 45px; background: transparent; color: var(--main-dark); border: 1px solid var(--gold); box-shadow: none; }
+        .btn-back:hover { background: linear-gradient(135deg, var(--main-dark), var(--main-light)); color: var(--white); }
+
+        .thanks-footer { width: calc(100% + 60px); margin: 45px -30px 0; }
+
+        /* La confirmación de asistencia ya no se muestra después del evento */
+        .rsvp-section { display: none !important; }
+
+        /* Lightbox por encima de la pantalla de agradecimiento */
+        #lightbox { z-index: 10001; }
+        .lightbox-close { z-index: 10002; }
+
+        @media (max-width: 576px) {
+            .thanks-script-title { font-size: 4rem; }
+            .thanks-names { font-size: 2.1rem; }
+            .thanks-quote { font-size: 2.4rem; }
+        }
+
         @media (max-width: 992px) {
             .invitation-container { grid-template-columns: 1fr; }
             .column:not(:last-child) { border-right: none; border-bottom: 1px solid rgba(184, 156, 114, 0.3); }
@@ -353,7 +435,7 @@
         }
     </style>
 </head>
-<body>
+<body class="thanks-active">
 
     <audio id="bg-audio" loop>
         <source src="assets/song.mp3" type="audio/mpeg">
@@ -362,6 +444,59 @@
     <div id="lightbox" onclick="closeLightbox()">
         <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
         <img id="lightbox-img" src="" alt="Ampliación" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- ================= PANTALLA DE AGRADECIMIENTO ================= -->
+    <div id="thanks-screen">
+        <div class="thanks-card">
+            <div class="sparkle-container" id="sparkles-thanks"></div>
+
+            <p class="thanks-script-title anim-el scale-in">Gracias</p>
+            <div class="thanks-names anim-el scale-in" style="transition-delay: 0.15s;">
+                <span class="name">TERE</span><span class="amp">&</span><span class="name">JAVIER</span>
+            </div>
+
+            <div class="thanks-hero anim-el fade-in-up" style="transition-delay: 0.3s;">
+                <img src="assets/grupo.jpg" onclick="openLightbox(this.src)" alt="Foto grupal del 20 Aniversario de Tere y Javier">
+            </div>
+
+            <p class="thanks-intro anim-el fade-in-up">
+                Gracias por acompañarnos a renovar nuestros votos. Su presencia, sus abrazos y su cariño hicieron de este día un recuerdo que guardaremos por siempre en nuestro corazón.
+            </p>
+
+            <div class="divider anim-el fade-in-up"><i class="fa-solid fa-heart" style="font-size: 0.8rem;"></i></div>
+
+            <div class="olive-elegant anim-el fade-in-up" style="padding: 50px 30px;">
+                <p class="thanks-quote">¡Los mejores momentos de la vida son para compartir!</p>
+                <p class="thanks-message">¡Muchas gracias por seguir siendo parte de nuestra historia!</p>
+                <div class="divider"><i class="fa-solid fa-heart" style="font-size: 0.8rem;"></i></div>
+                <p class="thanks-sign-label">Con cariño,</p>
+                <p class="thanks-sign">Tere y Javier</p>
+                <div class="thanks-badge">
+                    <span class="num">20</span>
+                    <p class="label">¡ANIVERSARIO!</p>
+                    <p class="years">2006 &bull; 2026</p>
+                </div>
+            </div>
+
+            <h2 class="anim-el fade-in-up" style="font-size: 2.4rem; margin-top: 15px;">GALERÍA EN VIVO</h2>
+            <div class="divider anim-el fade-in-up"><i class="fa-solid fa-camera-retro" style="font-size: 1rem;"></i></div>
+            <p class="anim-el fade-in-up" style="font-size: 1.1rem; line-height: 1.7; position: relative; z-index: 2;">¡Queremos revivir este día a través de tus ojos! Escanea el código o toca el botón para compartir tus fotos y videos de la celebración.</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://drive.google.com/drive/folders/1G3ZNn5f7qnFHEnZtXMs-zFVCbLaHuP5r?usp=sharing" alt="QR Galería" class="qr-code anim-el scale-in" style="transition-delay: 0.2s;">
+            <a href="https://drive.google.com/drive/folders/1G3ZNn5f7qnFHEnZtXMs-zFVCbLaHuP5r?usp=sharing" target="_blank" class="btn anim-el fade-in-up" style="width: 100%;"><i class="fa-brands fa-google-drive"></i> SUBIR MIS FOTOS</a>
+            <div class="drive-note anim-el fade-in-up">
+                <i class="fa-brands fa-google-drive"></i>
+                <span><b>Importante:</b> para subir tus fotos y videos desde el celular necesitas tener instalada la app de <b>Google Drive</b> e iniciar sesión con tu cuenta de Google.</span>
+            </div>
+
+            <button onclick="showInvitationAgain()" class="btn btn-back anim-el fade-in-up">
+                <i class="fa-solid fa-envelope-open-text"></i> VOLVER A VER LA INVITACIÓN
+            </button>
+
+            <div class="footer-editorial thanks-footer">
+                <p>INVYTIA VIP DESIGN</p>
+            </div>
+        </div>
     </div>
 
     <div id="envelope-screen">
@@ -432,7 +567,7 @@
                 </div>
 
                 <div class="olive-elegant anim-el fade-in-up" style="margin-top: 40px; padding: 40px 30px;">
-                    <p style="font-family: var(--font-script); font-size: 3rem; text-align: center; margin-bottom: 15px; color: var(--gold-light);">Faltan</p>
+                    <p id="countdown-label" style="font-family: var(--font-script); font-size: 3rem; text-align: center; margin-bottom: 15px; color: var(--gold-light);">Faltan</p>
                     <div id="countdown-timer">
                         <span><b id="dias">00</b> DÍAS</span>
                         <span><b id="horas">00</b> HRS</span>
@@ -550,7 +685,7 @@
                 <a href="https://drive.google.com/drive/folders/1G3ZNn5f7qnFHEnZtXMs-zFVCbLaHuP5r?usp=sharing" target="_blank" class="btn anim-el fade-in-up" style="width: 100%;"><i class="fa-brands fa-google-drive"></i> SUBIR MIS FOTOS</a>
 
                 <!-- RSVP EDITORIAL FORM CON SISTEMA ID PLATINUM Y PASES NUMERADOS -->
-                <div class="editorial-form-box anim-el fade-in-up" style="margin-top: 50px;">
+                <div class="editorial-form-box rsvp-section anim-el fade-in-up" style="margin-top: 50px;">
                     <h2 class="rsvp-header">R.S.V.P.</h2>
                     <p class="rsvp-subtitle">Confirmación de Asistencia</p>
                     
@@ -632,6 +767,17 @@
             }
         }
         createSparkles('sparkles-1', 15); createSparkles('sparkles-2', 15); createSparkles('sparkles-3', 15);
+        createSparkles('sparkles-thanks', 20);
+
+        // --- PANTALLA DE AGRADECIMIENTO → VOLVER AL SOBRE ---
+        function showInvitationAgain() {
+            const thanks = document.getElementById('thanks-screen');
+            if (!thanks) return;
+            thanks.classList.add('hidden');
+            document.body.classList.remove('thanks-active');
+            window.scrollTo(0, 0);
+            setTimeout(() => { thanks.style.display = 'none'; }, 800);
+        }
 
         // --- AUDIO / SOBRE ---
         const audio = document.getElementById('bg-audio');
@@ -826,7 +972,9 @@
                 if (distance < 0) {
                     clearInterval(x);
                     const timerEl = document.getElementById("countdown-timer");
-                    if(timerEl) timerEl.innerHTML = "<span style='font-size: 2.8rem; text-align: center; width: 100%; color: var(--white); font-family: var(--font-title);'>¡HOY ES EL GRAN DÍA!</span>";
+                    const labelEl = document.getElementById("countdown-label");
+                    if (labelEl) labelEl.style.display = 'none';
+                    if(timerEl) timerEl.innerHTML = "<span style='font-size: 2.4rem; text-align: center; width: 100%; color: var(--white); font-family: var(--font-title);'>¡Gracias por celebrar con nosotros!</span>";
                     return;
                 }
                 const d = Math.floor(distance / (1000 * 60 * 60 * 24));
